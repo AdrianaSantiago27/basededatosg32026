@@ -55,7 +55,7 @@ docker run -d --name Server-MariaDBG3 -p 3342:3306 -e MARIADB_ROOT_PASSWORD=1234
 
 ```
 docker run -d --name Server-PostgresG3 \
--e 5456:5432 -e POSTGRES_PASSWORD=12345 \
+-p 5456:5432 -e POSTGRES_PASSWORD=12345 \
 -v vol-postgresG3:/var/lib/postgresql/data eba8d
 
 eba8ddbdd837ecfbb6ca8a26d8deec68a2f9b076660102ae641dba0f371c099b
@@ -66,7 +66,17 @@ eba8ddbdd837ecfbb6ca8a26d8deec68a2f9b076660102ae641dba0f371c099b
 docker run -d --name Server-MySQLG3 \
 -e 5456:3306 -e POSTGRES_PASSWORD=12345 \
 -v vol-postgresG3:/var/lib/postgresql/data d8e96
+
 ```
+
+###Contenerdor de Sql_Server con Volumen
+docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=P4t012345@" \
+   -u 0 \
+   -p 1451:1433 --name SQLServerG3 \
+   -d -v vol-postgresG3:/var/opt/mssql/data \
+   e07b9699a2b7
+   
+
 ###**Ruta donde guarda Datos del contenedor MariaDB**
 ```
 /var/lib/mysql
