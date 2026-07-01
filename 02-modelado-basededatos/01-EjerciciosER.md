@@ -103,15 +103,7 @@ Una empresa se dedica a la venta de productos al por mayo y necesita registrar l
 
 ## Ejercicio 5.
 
-La empresa está organizada en departamentos.
- Cada departamento tiene:
-- Nombre único
-- Número único 
- - Un empleado en particular que dirige el departamento. 
- > Registramos: 
-  - Fecha de inicio cuando ese empleado comenzó a dirigir el departamento.
-  > Reglas del negocio:
- 1. Un departamento puede tener varias ubicaciones.
+Una empresa a
 
 
 
