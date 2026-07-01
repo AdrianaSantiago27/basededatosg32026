@@ -1,14 +1,27 @@
 # Ejercicios del modelos E-R
 
 ## Ejercicio 1.
+Un hospital registra informacion de sus pacientes
+> De cada paciente se almacena la siguiente informacion:
+- Valor que lo identifica.
+- Nombre.
+- Fecha de Nacimiento.
+> De cada expediente medico debemos almacenar:
+- Numero de expediente.
+- Fecha de apertura.
+- Tipo de sangre.
+>Reglas del negocio:
+1. Cada paciente debe tener 1 expediente medico.
+2. Cada expediente medico pertenece a un paciente.
+3. No puede existir un expediente sin paciente.
+4. No puede existir un paciente sin expediente.
 
-
-
+![Solucion Ejercicio 1](../img/ER/Ejercicio%201.png)
 
 ## Ejercicio 2.
 Una univeridad administra profesores y cursos
 > De cada profesor se almacena 
-- numero de Profesor 
+- Numero de Profesor 
 - Nombre 
 - Especialidad
 
@@ -30,4 +43,77 @@ Una univeridad administra profesores y cursos
 - Determinar la razon de cardinalidad.
 - Determinar la participacion.
 
-![Solucion Ejercicio 2]()
+![Solucion Ejercicio 2](../img/ER/Ejercicio%202.png)
+
+## Ejercicio 3.
+
+Una escuela administra alumnos y materias 
+
+>De cada alumno se alamcena:
+- Matricula
+- Nombre 
+- Semestre
+
+> De cada materia se alamacena: 
+- Clave de la materia
+- Nombre de la materia 
+- Creditos
+> Reglas del negocio 
+1. Un alumno puede inscribirse en varias materias
+2. Una materia puede tener muchos alumnos inscritos.
+3. Puede existir una materia sin alumnos inscritos
+4. Todo alumno debe estar inscrito en almenos 1 materia.
+5. De cada inscripcion se dese almacenas:   
+ 
+    - Fecha de Inscripcion.
+    - Calificacion Final
+
+>NOTA: La relacion se debe llama **INSCRIBE**
+
+![Solucion Ejercicio 3](../img/ER/Ejercicio%203.png)
+
+## Ejercicio 4
+Una empresa se dedica a la venta de productos al por mayo y necesita registrar lo siguiente:
+> De los clientes necesita almacenar 
+- Identidicador del cliente.
+- Nombre del cliente, el cual una persona moral.
+> De los pedidos
+- Numero de pedido.
+- Fecha del pedido.
+> De los productos
+- Numero de producto.
+- Nombre del producto.
+- Precio del producto.
+
+> Reglas del negocio : 
+
+1. Un cliente puede realizar muchos pedidos.
+2. Cada pedido pertenece a un solo cliente.
+3. Un pedido contiene varios productos.
+4. Un producto puede aparecer en muchos pedidos.
+5. Un pedido debe contener al menos 1 producto.
+6. Un producto puede no haber sido vendido.
+7. El detalle del pedido no existe sin pedido.
+8. El detalle del pedido no existe sin producto.
+9. El detalle del pedido almacena:
+    - Cantidad vendidad
+    - Precio de venta
+
+ ![Solucion Ejercicio 4](../img/ER/Ejercicio%204.png)
+
+## Ejercicio 5.
+
+La empresa está organizada en departamentos.
+ Cada departamento tiene:
+- Nombre único
+- Número único 
+ - Un empleado en particular que dirige el departamento. 
+ > Registramos: 
+  - Fecha de inicio cuando ese empleado comenzó a dirigir el departamento.
+  > Reglas del negocio:
+ 1. Un departamento puede tener varias ubicaciones.
+
+
+
+
+
