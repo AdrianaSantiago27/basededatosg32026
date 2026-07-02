@@ -30,7 +30,7 @@ Una univeridad administra profesores y cursos
 - Nombre del curso
 - Creditos
 
->Reglas del negocio 
+> Reglas del negocio 
 1. Un profesor puede impartir varios cursos.
 2. Un curso solamente puede ser impartido por 1 profesor.
 3. Puede existir un profesor que actualmente no imparta cursos.
@@ -49,7 +49,7 @@ Una univeridad administra profesores y cursos
 
 Una escuela administra alumnos y materias 
 
->De cada alumno se alamcena:
+> De cada alumno se alamcena:
 - Matricula
 - Nombre 
 - Semestre
@@ -68,12 +68,12 @@ Una escuela administra alumnos y materias
     - Fecha de Inscripcion.
     - Calificacion Final
 
->NOTA: La relacion se debe llama **INSCRIBE**
+>NOTA: La relacion se debe llamar **INSCRIBE**
 
 ![Solucion Ejercicio 3](../img/ER/Ejercicio%203.png)
 
 ## Ejercicio 4
-Una empresa se dedica a la venta de productos al por mayo y necesita registrar lo siguiente:
+Una empresa se dedica a la venta de productos al por mayor y necesita registrar lo siguiente:
 > De los clientes necesita almacenar 
 - Identidicador del cliente.
 - Nombre del cliente, el cual una persona moral.
@@ -99,20 +99,64 @@ Una empresa se dedica a la venta de productos al por mayo y necesita registrar l
     - Cantidad vendidad
     - Precio de venta
 
- ![Solucion Ejercicio 4](../img/ER/Ejercicio%204.png)
+ ![Solucion Ejercicio 4](../img/ER/Ejercicio%204.1.png)
 
 ## Ejercicio 5.
 
-La empresa está organizada en departamentos.
- Cada departamento tiene:
-- Nombre único
-- Número único 
- - Un empleado en particular que dirige el departamento. 
- > Registramos: 
-  - Fecha de inicio cuando ese empleado comenzó a dirigir el departamento.
-  > Reglas del negocio:
- 1. Un departamento puede tener varias ubicaciones.
+Una empresa administra departamentos, empleados, proyectos y dependientes.
 
+> De cada departamento se almacena
+ - Nombre del departamento
+ - Numero del departamento
+ - Empleado que lo gestiona 
+ - Fecha de inico de la gestion 
+ - Ubicacion(es)
+
+ > De cada proyecto se almacena:
+ - Nombre del proyecto 
+ - NUmero del proyecto
+ - Ubicacion
+
+ > De cada empleado se almacena:
+ - Nombre
+ - Numero de Seguridad Social (NSS)
+ - Direccion
+ - Salario
+ - Sexo
+ - Fecha de nacimiento
+ 
+ > De cada dependiente se alamcena:
+ - Nombre
+ - Sexo
+ - Fecha de nacimiento
+ - Relacion de parentesco
+ 
+ > Reglas del negocio
+1. Un departamento puede tener varias ubicaciones.
+2. Un departamento controla varios proyectos.
+3. Cada proyecto pertenece a un solo departamento.
+4. Un empleado está asignado a un solo departamento.
+5. Un departamento puede tener varios empleados.
+6. Un empleado puede trabajar en varios proyectos.
+7. Un proyecto puede tener varios empleados trabajando en él.
+8. De cada participación de un empleado en un proyecto se debe almacenar:
+ - Horas semanales trabajadas.
+9. Cada departamento es gestionado por un empleado.
+10. De la gestión de un departamento se debe almacenar:
+11. Fecha de inicio de la gestión.
+12. Un empleado tiene un supervisor directo.
+13. El supervisor de un empleado también es un empleado.
+14. Un empleado puede tener varios dependientes.
+15. Cada dependiente pertenece a un solo empleado.
+
+  **NOTA: Las relaciones se deben llamar:**
+  
+- GESTIONA (Empleado <-> Departamento)
+- CONTROLA (Departamento <-> Proyecto)
+- TRABAJA_EN (Empleado <-> Proyecto)
+- PERTENECE (Empleado <-> Departamento)
+- SUPERVISA (Empleado <-> Empleado)
+- TIENE (Empleado <-> Dependiente)
 
 
 
