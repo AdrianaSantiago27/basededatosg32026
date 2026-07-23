@@ -232,4 +232,306 @@ SELECT *
 FROM categoria;
 
 -- TODO: CREAR LAS TABLAS DE LA SOTRAS 2 FORMAS
+
 -- TODO: CHECK
+
+
+CREATE DATABASE empresa_patito;
+GO
+
+USE empresa_patito;
+GO
+
+--Primera Forma de Construccion (no utilizar en el futuro)
+
+CREATE TABLE producto(
+	producto_id INT IDENTITY (1,1) PRIMARY KEY,
+	nombre VARCHAR (20) NOT NULL UNIQUE,
+	descricion VARCHAR (80),
+	precio	DECIMAL(10,2) NOT NULL CHECK (precio>0.0),
+	existencia INT NOT NULL CHECK (existencia>0 AND existencia<=100),
+	activo BIT NOT NULL DEFAULT 1,
+	tipo CHAR (1) NOT NULL CHECK (tipo = 'R' OR tipo = 'P')
+);
+GO
+
+INSERT INTO producto
+VALUES ('Pitufo', 'Corrientona', 12.50, 99, DEFAULT, 'p');
+
+INSERT INTO producto
+VALUES ('Quemadita', 'Sabrosona', 12.50, 34, DEFAULT, 'R');
+
+INSERT INTO producto (nombre, precio,existencia,tipo)
+VALUES ('Pantera Rosa', 89.9,56, 'P');
+
+SELECT * 
+FROM producto;
+
+DROP TABLE producto;
+
+--Segunda forma de Construccion (Restriccion por Columna)
+
+CREATE TABLE producto(
+	producto_id INT IDENTITY (1,1) 
+	CONSTRAINT pk_producto
+	PRIMARY KEY,
+
+	nombre VARCHAR (20) NOT NULL
+	CONSTRAINT uq_producto_nombre
+	UNIQUE,
+
+	descricion VARCHAR (80),
+
+	precio	DECIMAL(10,2) NOT NULL
+	CONSTRAINT ck_producto_precio
+	CHECK (precio>0.0),
+
+	existencia INT NOT NULL
+	CONSTRAINT ck_prodcuto_existencia
+	CHECK (existencia BETWEEN 1 AND 100),
+
+	activo BIT NOT NULL
+	CONSTRAINT df_produnto_activo
+	DEFAULT 1,
+	tipo CHAR (1) NOT NULL
+	CONSTRAINT ck_producto_tipo
+	CHECK (tipo IN ('R','P'))
+	);
+GO
+
+--Tercer forma de creacion(Definicion al final)
+
+CREATE TABLE producto(
+	producto_id INT IDENTITY (1,1) ,
+	nombre VARCHAR (20) NOT NULL,
+	descricion VARCHAR (80),
+	precio	DECIMAL(10,2) NOT NULL,
+	existencia INT NOT NULL,
+	activo BIT NOT NULL
+	CONSTRAINT df_produnto_activo
+	DEFAULT 1,
+	tipo CHAR (1) NOT NULL,
+	
+	CONSTRAINT pk_producto 
+	PRIMARY KEY (producto_id),
+	CONSTRAINT uq_producto_nombre
+	UNIQUE (nombre),
+	CONSTRAINT ck_producto_precio
+	CHECK (precio > 0.0),
+	CONSTRAINT ck_prodcuto_existencia
+	CHECK (existencia BETWEEN 1 AND 100),
+	CONSTRAINT ck_producto_tipo
+	CHECK (tipo IN ('R','P'))
+	);
+GO
+
+-- Restricción Foreign Key (Integridad Referencial)
+
+CREATE TABLE proveedor(
+    proveedor_id INT NOT NULL IDENTITY(1,1),
+    empresa VARCHAR(20) NOT NULL,
+    limite_credito NUMERIC(10,2) NOT NULL,
+
+    activo BIT NOT NULL
+        CONSTRAINT df_proveedor_activo
+        DEFAULT 1,
+
+    created_at DATETIME2 NOT NULL
+        CONSTRAINT df_proveedor_created_at
+        DEFAULT SYSDATETIME(),
+
+    updated_at DATETIME2 NOT NULL
+        CONSTRAINT df_proveedor_updated_at
+        DEFAULT SYSDATETIME(),
+
+    CONSTRAINT pk_proveedor
+        PRIMARY KEY(proveedor_id),
+
+    CONSTRAINT uq_proveedor_empresa
+        UNIQUE(empresa),
+
+    CONSTRAINT ck_proveedor_limite_credito
+        CHECK(limite_credito BETWEEN 100 AND 100000)
+);
+GO
+
+
+CREATE TABLE contacto_proveedor(
+
+    contacto_id INT IDENTITY(1,1)
+        CONSTRAINT pk_contacto_proveedor
+        PRIMARY KEY,
+
+    nombre VARCHAR(30) NOT NULL,
+
+    apellido_paterno VARCHAR(15) NOT NULL,
+
+    apellido_materno VARCHAR(15) NULL,
+
+    telefono VARCHAR(18) NOT NULL,
+
+    proveedor_id INT NOT NULL
+        CONSTRAINT fk_contacto_proveedor_proveedor
+        FOREIGN KEY
+        REFERENCES proveedor(proveedor_id)
+);
+GO
+
+
+INSERT INTO proveedor(empresa, limite_credito)
+VALUES
+('COCA-COLA',78000),
+('PEPSI',100000),
+('BIMBO',5000);
+GO
+
+
+SELECT *
+FROM proveedor;
+GO
+
+
+INSERT INTO contacto_proveedor
+(nombre, apellido_paterno, apellido_materno, telefono, proveedor_id)
+VALUES
+('Luis','Aguilar',NULL,'5627490648',1);
+GO
+
+
+SELECT *
+FROM contacto_proveedor;
+GO
+
+
+INSERT INTO contacto_proveedor
+(nombre, apellido_paterno, apellido_materno, telefono, proveedor_id)
+VALUES
+('Claudia','Cabeza','de vaca','5627490648',1);
+GO
+
+
+-- Este INSERT genera error porque proveedor_id no puede ser NULL
+
+INSERT INTO contacto_proveedor
+(nombre, apellido_paterno, apellido_materno, telefono, proveedor_id)
+VALUES
+('Karen','Cabeza','Grande','6464',3);
+GO
+
+
+--Elimina todos los registros de la tabla y la reinicia los IDENTITIS y que no tenga referencias.
+TRUNCATE TABLE contacto_proveedor;
+
+DROP TABLE proveedor;
+
+
+
+-- ON DELETE y ON UPDATE NO ACTION
+
+CREATE TABLE proveedor(
+    proveedor_id INT NOT NULL,
+    empresa VARCHAR(20) NOT NULL,
+    limite_credito NUMERIC(10,2) NOT NULL,
+
+    activo BIT NOT NULL
+        CONSTRAINT df_proveedor_activo
+        DEFAULT 1,
+
+    created_at DATETIME2 NOT NULL
+        CONSTRAINT df_proveedor_created_at
+        DEFAULT SYSDATETIME(),
+
+    updated_at DATETIME2 NOT NULL
+        CONSTRAINT df_proveedor_updated_at
+        DEFAULT SYSDATETIME(),
+
+    CONSTRAINT pk_proveedor
+        PRIMARY KEY(proveedor_id),
+
+    CONSTRAINT uq_proveedor_empresa
+        UNIQUE(empresa),
+
+    CONSTRAINT ck_proveedor_limite_credito
+        CHECK(limite_credito BETWEEN 100 AND 100000)
+);
+GO
+
+CREATE TABLE contacto_proveedor(
+
+    contacto_id INT IDENTITY(1,1)
+        CONSTRAINT pk_contacto_proveedor
+        PRIMARY KEY,
+
+    nombre VARCHAR(30) NOT NULL,
+
+    apellido_paterno VARCHAR(15) NOT NULL,
+
+    apellido_materno VARCHAR(15) NULL,
+
+    telefono VARCHAR(18) NOT NULL,
+
+    proveedor_id INT NOT NULL
+        CONSTRAINT fk_contacto_proveedor_proveedor
+        FOREIGN KEY
+        REFERENCES proveedor(proveedor_id)
+		ON DELETE NO ACTION 
+		ON UPDATE NO ACTION
+);
+GO
+
+
+
+INSERT INTO proveedor(proveedor_id, limite_credito)
+VALUES
+(1,'COCA-COLA',78000),
+(2,'PEPSI',100000),
+(3,'BIMBO',5000);
+GO
+
+
+SELECT *
+FROM proveedor;
+GO
+
+
+INSERT INTO contacto_proveedor
+(nombre, apellido_paterno, apellido_materno, telefono, proveedor_id)
+VALUES
+('Luis','Aguilar',NULL,'5627490648',1);
+GO
+
+
+SELECT *
+FROM contacto_proveedor;
+GO
+
+
+INSERT INTO contacto_proveedor
+(nombre, apellido_paterno, apellido_materno, telefono, proveedor_id)
+VALUES
+('Claudia','Cabeza','de vaca','5627490648',1);
+GO
+
+
+INSERT INTO contacto_proveedor
+(nombre, apellido_paterno, apellido_materno, telefono, proveedor_id)
+VALUES
+('Karen','Cabeza','Grande','6464',3);
+GO..
+
+--Eliminar el padre con no action 
+
+DELETE FROM contacto_proveedor
+WHERE proveedor_id = 1;
+
+DELETE FROM proveedor
+WHERE proveedor_id = 1;
+
+
+
+
+
+
+
+--TODO: Se debe rivar el ON UPDATE NO ACTION y las demas integridades referenciales
+
