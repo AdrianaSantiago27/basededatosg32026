@@ -13,9 +13,7 @@ CREATE TABLE paciente(
 	PRIMARY KEY,
 
 	primer_nombre VARCHAR(30) NOT NULL,
-
 	apellido_paterno VARCHAR(30) NOT NULL,
-
 	apellido_materno VARCHAR(30) NULL,
 
 	fecha_nacimiento DATE NOT NULL
@@ -71,4 +69,4 @@ GO
 ```
 
 
-![Hospital](../../img/Construccion/)
+![Hospital](../../img/Construccion/Tabla1.png)

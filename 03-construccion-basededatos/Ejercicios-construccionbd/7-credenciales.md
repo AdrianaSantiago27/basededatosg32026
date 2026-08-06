@@ -1,7 +1,9 @@
-CREATE DATABASE centro_universidad;
+´´´SQL 
+--- Crear BD ---
+CREATE DATABASE universidad3;
 GO
 
-USE centro_universidad;
+USE universidad3;
 GO
 
 --- CREAR TABLA ALUMNO ---
@@ -10,14 +12,19 @@ CREATE TABLE alumno(
 	matricula INT NOT NULL
 	CONSTRAINT pk_alumno
 	PRIMARY KEY,
+
 	nombre VARCHAR(30) NOT NULL,
+
 	apellido1 VARCHAR(30) NOT NULL,
+
 	apellido2 VARCHAR(30) NULL,
+
 	correo VARCHAR(60) NOT NULL
 	CONSTRAINT uq_alumno_correo
 	UNIQUE,
+
 	birthdate DATE NOT NULL,
-	
+
 	created_at DATETIME2 NOT NULL
 	CONSTRAINT df_alumno_created_at
 	DEFAULT SYSDATETIME(),
@@ -28,17 +35,17 @@ CREATE TABLE alumno(
 );
 GO
 
---- CREAR TABLA TELEFONO ---
+-- CREAR TABLA TELEFONO ---
 
 CREATE TABLE telefono(
 	clave_tel INT NOT NULL IDENTITY(1,1)
 	CONSTRAINT pk_telefono
 	PRIMARY KEY,
+
 	matricula INT NOT NULL,
-	telefono VARCHAR(15) NOT NULL
-	CONSTRAINT uq_telefono
-	UNIQUE,
-	
+
+	telefono VARCHAR(15) NOT NULL,
+
 	created_at DATETIME2 NOT NULL
 	CONSTRAINT df_telefono_created_at
 	DEFAULT SYSDATETIME(),
@@ -59,12 +66,15 @@ CREATE TABLE credencial(
 	num_credencial INT NOT NULL
 	CONSTRAINT pk_credencial
 	PRIMARY KEY,
+
 	fecha_expedicion DATE NOT NULL,
+
 	vigencia DATE NOT NULL,
+
 	matricula INT NOT NULL
 	CONSTRAINT uq_credencial_matricula
 	UNIQUE,
-	
+
 	created_at DATETIME2 NOT NULL
 	CONSTRAINT df_credencial_created_at
 	DEFAULT SYSDATETIME(),
@@ -85,10 +95,12 @@ CREATE TABLE departamento(
 	num_depto INT NOT NULL
 	CONSTRAINT pk_departamento
 	PRIMARY KEY,
+
 	nombre_depto VARCHAR(50) NOT NULL
 	CONSTRAINT uq_departamento_nombre
 	UNIQUE,
-	edificio VARCHAR(30) NOT NULL,
+
+	edificio VARCHAR(40) NOT NULL,
 
 	created_at DATETIME2 NOT NULL
 	CONSTRAINT df_departamento_created_at
@@ -106,9 +118,13 @@ CREATE TABLE profesor(
 	num_prof INT NOT NULL
 	CONSTRAINT pk_profesor
 	PRIMARY KEY,
+
 	nombre VARCHAR(30) NOT NULL,
+
 	apellido1 VARCHAR(30) NOT NULL,
-	apellido2 VARCHAR(30) NULL,
+
+	apellido2 VARCHAR(30),
+
 	num_depto INT NOT NULL,
 
 	created_at DATETIME2 NOT NULL
@@ -125,68 +141,44 @@ CREATE TABLE profesor(
 );
 GO
 
---- CREAR TABLA DEPENDIENTE ---
-
-CREATE TABLE dependiente(
-	nombre_depen VARCHAR(50) NOT NULL,
-	num_prof INT NOT NULL,
-	birthdate DATE NOT NULL,
-	parentesco VARCHAR(30) NOT NULL,
-
-	created_at DATETIME2 NOT NULL
-	CONSTRAINT df_dependiente_created_at
-	DEFAULT SYSDATETIME(),
-
-	updated_at DATETIME2 NOT NULL
-	CONSTRAINT df_dependiente_updated_at
-	DEFAULT SYSDATETIME(),
-
-	CONSTRAINT pk_dependiente
-	PRIMARY KEY(nombre_depen, num_prof),
-
-	CONSTRAINT fk_dependiente_profesor
-	FOREIGN KEY(num_prof)
-	REFERENCES profesor(num_prof)
-);
-GO
-
 --- CREAR TABLA MATERIA ---
 
 CREATE TABLE materia(
-	clave_materia INT NOT NULL
-	CONSTRAINT pk_materia
-	PRIMARY KEY,
-	nombre_materia VARCHAR(50) NOT NULL
-	CONSTRAINT uq_materia_nombre
-	UNIQUE,
-	creditos INT NOT NULL
-	CONSTRAINT ck_materia_creditos
-	CHECK(creditos BETWEEN 1 AND 20),
-	num_prof INT NOT NULL,
-	
-	created_at DATETIME2 NOT NULL
-	CONSTRAINT df_materia_created_at
-	DEFAULT SYSDATETIME(),
 
-	updated_at DATETIME2 NOT NULL
-	CONSTRAINT df_materia_updated_at
-	DEFAULT SYSDATETIME(),
+    clave_materia INT NOT NULL
+        CONSTRAINT pk_materia PRIMARY KEY,
 
-	CONSTRAINT fk_materia_profesor
-	FOREIGN KEY(num_prof)
-	REFERENCES profesor(num_prof)
+    nombre VARCHAR(60) NOT NULL,
+
+    creditos INT NOT NULL
+        CONSTRAINT ck_materia_creditos
+        CHECK(creditos > 0),
+
+    num_prof INT NOT NULL,
+
+    created_at DATETIME2 NOT NULL
+        CONSTRAINT df_materia_created_at
+        DEFAULT SYSDATETIME(),
+
+    updated_at DATETIME2 NOT NULL
+        CONSTRAINT df_materia_updated_at
+        DEFAULT SYSDATETIME(),
+
+    CONSTRAINT fk_materia_profesor
+        FOREIGN KEY(num_prof)
+        REFERENCES profesor(num_prof)
 );
 GO
-
 --- CREAR TABLA CURSA ---
 
 CREATE TABLE cursa(
 	matricula INT NOT NULL,
+
 	clave_materia INT NOT NULL,
-	fecha_inscripcion DATE NOT NULL
-	CONSTRAINT df_cursa_fecha
-	DEFAULT GETDATE(),
-	calif_final DECIMAL(4,2) NULL
+
+	fecha_inscripcion DATE NOT NULL,
+
+	calif_final DECIMAL(4,2)
 	CONSTRAINT ck_cursa_calificacion
 	CHECK(calif_final BETWEEN 0 AND 10),
 
@@ -199,7 +191,7 @@ CREATE TABLE cursa(
 	DEFAULT SYSDATETIME(),
 
 	CONSTRAINT pk_cursa
-	PRIMARY KEY(matricula, clave_materia),
+	PRIMARY KEY(matricula,clave_materia),
 
 	CONSTRAINT fk_cursa_alumno
 	FOREIGN KEY(matricula)
@@ -211,18 +203,46 @@ CREATE TABLE cursa(
 );
 GO
 
+--- CREAR TABLA DEPENDIENTE ---
+
+CREATE TABLE dependiente(
+	nombre_depen VARCHAR(40) NOT NULL,
+
+	num_prof INT NOT NULL,
+
+	birthdate DATE NOT NULL,
+
+	parentesco VARCHAR(30) NOT NULL,
+
+	created_at DATETIME2 NOT NULL
+	CONSTRAINT df_dependiente_created_at
+	DEFAULT SYSDATETIME(),
+
+	updated_at DATETIME2 NOT NULL
+	CONSTRAINT df_dependiente_updated_at
+	DEFAULT SYSDATETIME(),
+
+	CONSTRAINT pk_dependiente
+	PRIMARY KEY(nombre_depen,num_prof),
+
+	CONSTRAINT fk_dependiente_profesor
+	FOREIGN KEY(num_prof)
+	REFERENCES profesor(num_prof)
+);
+GO
+
 --- CREAR TABLA PROYECTO ---
 
 CREATE TABLE proyecto(
 	num_proyec INT NOT NULL
 	CONSTRAINT pk_proyecto
 	PRIMARY KEY,
-	nombre VARCHAR(60) NOT NULL
-	CONSTRAINT uq_proyecto_nombre
-	UNIQUE,
+
+	nombre VARCHAR(60) NOT NULL,
+
 	presupuesto DECIMAL(12,2) NOT NULL
 	CONSTRAINT ck_proyecto_presupuesto
-	CHECK(presupuesto > 0),
+	CHECK(presupuesto>0),
 
 	created_at DATETIME2 NOT NULL
 	CONSTRAINT df_proyecto_created_at
@@ -234,11 +254,13 @@ CREATE TABLE proyecto(
 );
 GO
 
---- CREAR TABLA PARTICIPA ---
+--- CREAR TABLA ÁRTICIPA --- 
 
 CREATE TABLE participa(
 	num_proyec INT NOT NULL,
+
 	num_prof INT NOT NULL,
+
 	rol VARCHAR(40) NOT NULL,
 
 	created_at DATETIME2 NOT NULL
@@ -250,7 +272,7 @@ CREATE TABLE participa(
 	DEFAULT SYSDATETIME(),
 
 	CONSTRAINT pk_participa
-	PRIMARY KEY(num_proyec, num_prof),
+	PRIMARY KEY(num_proyec,num_prof),
 
 	CONSTRAINT fk_participa_proyecto
 	FOREIGN KEY(num_proyec)
@@ -261,3 +283,6 @@ CREATE TABLE participa(
 	REFERENCES profesor(num_prof)
 );
 GO
+
+´´´
+![Credenciales](../../img/Construccion/Tabla7.png)
