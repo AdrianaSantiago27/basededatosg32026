@@ -254,3 +254,153 @@ DATEPART(YEAR, v.fecha) AS [Año Venta]
 FROM ventas AS v
 WHERE v.fecha BETWEEN '2025-01-01' AND '2025-01-10'
 ORDER BY fecha_venta ASC;
+
+-- NOT BEWTEEN 
+-- Recupera valores que se encuntrannfuera de un rango
+
+
+-- SELECIONAR LOS PRODUCTOS QUE NO SE ENCUYENTREN EN EL RANGO DE PRECIOS
+-- DE 100 Y 400
+
+SELECT 
+	p.codigo,
+	p.nombre,
+	p.precio,
+	p.existencia,
+	(p.precio * p.existencia) AS valor_inventario
+FROM productos AS p
+WHERE p.precio NOT BETWEEN 100 AND 400;
+GO
+
+
+-- OPERADOR IN 
+-- Permite comprobar una columna con una lista de valores 
+
+/*================================================================================
+	SINTAXIS
+
+	WHERE columna IN (valor_1, valor_2, valor_n)
+
+	Es equivalente a varias condiciones conectadas con OR
+
+=================================================================================*/
+
+-- Mostar los productos pertenecientes a las categorias 1, 7, 12
+
+SELECT 
+	p.codigo,
+	p.nombre,
+	p.precio,
+	p.id_categoria
+FROM productos AS p
+WHERE p.id_categoria IN (1,7,12)
+ORDER BY p.id_categoria;
+GO
+
+SELECT 
+	p.codigo,
+	p.nombre,
+	p.precio,
+	p.id_categoria
+FROM productos AS p
+WHERE p.id_categoria =1
+	OR p.id_categoria =7
+	OR p.id_categoria =12
+ORDER BY p.id_categoria;
+GO
+
+
+--SELECIONAR LOS DEPARTAMENTOS  DE VENTAS , TI Y DIRECION
+
+SELECT 
+	d.id_departamento,
+	d.nombre
+FROM departamentos AS d
+WHERE d.nombre IN ('Ventas','TI','Dirección')
+ORDER BY 1;
+GO
+
+
+-- NOT IN
+-- Excluye los valores incluidos en la lista
+
+-- Mostrar los datos de los empleados que no pertenezcan ni al departamento 1 ni al 2
+
+SELECT
+	e.id_empleado,
+	e.nombre,
+	e.id_departamento
+FROM empleados AS e
+WHERE e.id_departamento NOT IN (1,2);
+
+/*
+		LIKE
+		Permite buscar patrones dentro de valores de texto
+		SINTAXIS:
+		WHERE columna LIKE 'patron'
+		Los patrones pueden contener comodines, los principales son:
+
+		Comodin			Significado
+		  %				Cero, uno o varios caracteres
+		  _				Exactamente un caracter
+		[abc]			Un caracter incluido en la lista
+		[a-f]			Un caracter incluido en el rango
+		[^abc]			Un caracter no incluido en la lista
+*/
+
+-- Comodin % --
+-- El simbolo representa cualquier cantidad de caracteres incluyendo 0 caracteres --
+
+--	Comienza con 
+-- WHERE nombre LIKE 'Cliente 1%'
+
+-- Significado: Valores que comienzan con Cliente1 
+
+-- TERMINA CON
+--WHERE correo LIKE %mail.com
+-- Significa: Valores que terminan con mail.com
+
+-- CONTIENE
+-- WHERE nombre LIKE '%a%'
+-- Significa: Valores que contienen el caracter 'a' en cualquier posision
+
+-- Mostrar los prodcutos donde el codigo comience con P001
+
+SELECT 
+	p.codigo,
+	p.nombre,
+	p.precio
+FROM productos AS p
+WHERE p.codigo LIKE 'P001%';
+
+
+-- Mostar los datos de los clientes en donde su correo termine con 10@mail.com --
+
+SELECT
+	c.id_cliente,
+	c.nombre,
+	c.correo
+FROM clientes AS c
+WHERE c.correo LIKE '%10@mail.com';
+
+-- Mostrar los datos de los prodcutos donde el nombre contenga el carater 1 --
+
+SELECT 
+	p.nombre,
+	p.precio
+FROM productos AS p
+WHERE p.nombre LIKE '%1%';
+
+-- Comidn de un caracter --
+-- El guion bajo '_' representa exactamente un caracter --
+
+-- SELECCIONAR LOS DATOS DE LOS PRODUCTOS DONDE EL CODIGO COMIENCE CON P000 Y --
+-- DESPUES EXACTAMENTE UN CARACTER ADICIONAL --
+
+SELECT 
+	p.codigo,
+	p.nombre,
+	p.precio
+FROM productos AS p
+WHERE p.codigo LIKE 'P000_';
+
