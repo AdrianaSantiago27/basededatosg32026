@@ -63,14 +63,6 @@ WHERE c.nombre = 'Cómputo';
 SELECT 
 FROM ;
 
--- Sleccionar los datos de los clientes que no pertenecen al depto 1
-
--- Seleccionar los productos cuyo precio sea superior a 490
-
--- Seleccionar los productos con existencia critica inferior a 10 unidades
-
--- Selecionar los empleador con salario de $30 000 o mas 
-
 -- Seleccionar todas las ventas realizadas el 24 de diciembre del 2025
 -- mnejo de fechas
 -- las fechas deben ir entre comillas y seguir el formato AAAA-MM-DD
